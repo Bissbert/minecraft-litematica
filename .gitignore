@@ -1,0 +1,42 @@
+# Build artifacts
+*.litematic
+*.schem
+output/
+structs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.benchmarks/
+
+# Type checking & linting
+.mypy_cache/
+.ruff_cache/
+
+# IDE / editor folders
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary outputs
+tmp/

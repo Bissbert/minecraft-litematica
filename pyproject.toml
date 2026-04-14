@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "litematica-framework"
+version = "0.1.0"
+description = "A composable framework for creating Minecraft Litematica schematics"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "LitematicaFramework Contributors"}
+]
+keywords = [
+    "minecraft",
+    "litematica",
+    "schematic",
+    "voxel",
+    "3d",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Games/Entertainment",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+
+dependencies = [
+    "litemapy>=0.9.0",
+    "numpy>=1.20.0",
+]
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6.0"]
+preview = ["pillow>=10.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+]
+all = [
+    "litematica-framework[yaml,preview,dev]",
+]
+
+[project.scripts]
+litematica = "litematica.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/example/litematica-framework"
+Documentation = "https://github.com/example/litematica-framework#readme"
+Repository = "https://github.com/example/litematica-framework"
+Issues = "https://github.com/example/litematica-framework/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["litematica*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear
+    "C4",     # flake8-comprehensions
+    "UP",     # pyupgrade
+]
+ignore = [
+    "E501",   # line too long (handled by black)
+]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=litematica --cov-report=term-missing"
